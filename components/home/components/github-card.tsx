@@ -1,25 +1,36 @@
 "use client"
 
+import dynamic from "next/dynamic"
 import { useTheme } from "next-themes"
-import "react-activity-calendar/tooltips.css"
-import { GitHubCalendar } from "react-github-calendar"
-import { useState, useEffect } from "react"
+import { useState, useEffect, useRef } from "react"
+
+const GitHubCalendar = dynamic(
+  () => import("react-github-calendar").then((module) => module.GitHubCalendar),
+  {
+    ssr: false,
+    loading: () => <div aria-hidden="true" className="min-h-24" />,
+  }
+)
 
 export const GithubCard = () => {
   const { resolvedTheme } = useTheme()
-
-  const [mounted, setMounted] = useState(false)
+  const [isCalendarVisible, setIsCalendarVisible] = useState(false)
+  const calendarRef = useRef<HTMLElement | null>(null)
 
   useEffect(() => {
-    ;(() => setMounted(true))()
+    const calendarContainer = calendarRef.current
+    if (!calendarContainer) return
+
+    const timeout = window.setTimeout(() => setIsCalendarVisible(true), 0)
+    return () => window.clearTimeout(timeout)
   }, [])
 
   return (
-    <article className="mt-9">
+    <article ref={calendarRef} className="mt-9">
       <h3 className="mb-5 font-heading text-lg font-semibold tracking-widest">
         Github Activity
       </h3>
-      {mounted && (
+      {isCalendarVisible && (
         <GitHubCalendar
           username="omkashyap28"
           blockSize={9}

@@ -1,24 +1,13 @@
-import dynamic from "next/dynamic"
+import { AboutSection } from "@/components/home/about"
+import { DevlopementSection } from "@/components/home/development"
 import { Hero } from "@/components/home/hero"
 import { RecentWorksSection } from "@/components/home/recent-works"
-import { Spinner } from "@/components/ui/spinner"
+import { Metadata } from "next"
 
-const AboutSection = dynamic(
-  () => import("@/components/home/about").then((comp) => comp.AboutSection),
-  {
-    loading: () => <Spinner />,
-  }
-)
-
-const DevlopementSection = dynamic(
-  () =>
-    import("@/components/home/development").then(
-      (comp) => comp.DevlopementSection
-    ),
-  {
-    loading: () => <Spinner />,
-  }
-)
+export const metadata: Metadata = {
+  description:
+    "I'm Hariom Kashyap, a Frontend Developer passionate about building modern, responsive web experiences using React, Next.js, TypeScript, and JavaScript.",
+}
 
 const Page = () => {
   return (

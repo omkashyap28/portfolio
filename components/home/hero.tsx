@@ -10,19 +10,19 @@ const containerVariants: Variants = {
     opacity: 1,
     transition: {
       staggerChildren: 0.1,
-      delayChildren: 0.05,
+      delayChildren: 0.02,
     },
   },
 }
 
 const itemVariants: Variants = {
-  hidden: { opacity: 0, y: 18, filter: "blur(10px)" },
+  hidden: { opacity: 0, transform: "-translate(18px)", filter: "blur(10px)" },
   visible: {
     opacity: 1,
-    y: 0,
+    transform: "translate-y(0)",
     filter: "blur(0px)",
     transition: {
-      duration: 0.55,
+      duration: 0.25,
       ease: [0.22, 1, 0.36, 1],
     },
   },

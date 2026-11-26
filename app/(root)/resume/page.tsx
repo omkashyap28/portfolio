@@ -5,6 +5,10 @@ import { PdfViewer } from "@/components/resume/pdf-viewer"
 
 export const metadata: Metadata = {
   title: "View | Download my resume",
+  robots: {
+    index: false,
+    follow: false,
+  },
 }
 
 const ResumePage = () => {

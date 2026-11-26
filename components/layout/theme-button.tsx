@@ -45,8 +45,17 @@ export const ThemeButton = () => {
     }
   }
 
+  const nextTheme =  resolvedTheme === "dark" ? "light" : "dark"
+
   return (
-    <Button size="icon-sm" variant="ghost" onClick={changeTheme}>
+    <Button
+      size="icon-sm"
+      variant="ghost"
+      onClick={changeTheme}
+      aria-label={`Toggle to ${nextTheme} theme`}
+      type="button"
+      title={`Toggle to ${nextTheme} theme`}
+    >
       <HugeiconsIcon
         icon={resolvedTheme === "dark" ? Sun03Icon : Moon02Icon}
         size={24}

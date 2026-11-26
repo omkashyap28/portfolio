@@ -21,9 +21,29 @@ const fontMono = Geist_Mono({
 export const metadata: Metadata = {
   title: {
     template: "%s - Hariom Kashyap",
-    default: "Home - Hariom Kashyap",
+    default: "Hariom Kashyap - Frontend Engineer",
   },
-  description: "",
+  category: "portfolio",
+  applicationName: "Hariom Kashyap Portfolio",
+  creator: "Hariom Kashyap",
+  keywords: [
+    "reactjs",
+    "nextjs",
+    "portfolio",
+    "web-development",
+    "frontend",
+    "frontend-development",
+    "frontend-engineer",
+    "tailwindcss",
+    "frontend-projects",
+    "frontend-developer",
+    "reactjs-developer",
+    "nextjs-developer"
+  ],
+  robots: {
+    follow: true,
+    index: true,
+  },
 }
 
 type Props = {

@@ -9,6 +9,8 @@ const TechBadge = ({ item }: { item: TechItem }) => (
     target="_blank"
     rel="noopener noreferrer"
     className="group relative flex shrink-0 cursor-pointer items-center gap-1 rounded-md border border-dashed border-border bg-linear-to-tr from-card/50 to-card px-2 py-1 text-muted-foreground shadow backdrop-blur-md transition-all duration-150 hover:bg-card hover:text-accent-foreground focus:ring-3 focus:ring-ring/40 focus:outline-none"
+    aria-label={item.name}
+    title={item.name}
   >
     <span className="relative grid size-4 place-items-center">
       <Image
@@ -17,8 +19,7 @@ const TechBadge = ({ item }: { item: TechItem }) => (
         alt={item.name}
         width={16}
         height={16}
-        priority
-        className="size-full object-contain"
+        className="size-4 object-contain"
       />
     </span>
     <span className="text-sm">{item.name}</span>

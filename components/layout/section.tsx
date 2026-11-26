@@ -5,7 +5,7 @@ import { motion, type Variants } from "motion/react"
 const sectionVariants = {
   hidden: {
     opacity: 0,
-    y: 20,
+    y: 10,
     blur: "20px",
   },
   visible: {
@@ -13,8 +13,8 @@ const sectionVariants = {
     y: 0,
     blur: "0px",
     transition: {
-      duration: 0.5,
-      ease: "easeOut",
+      duration: 0.2,
+      ease: "easeIn",
     },
   },
 } as Variants

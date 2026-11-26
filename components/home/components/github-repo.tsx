@@ -42,6 +42,7 @@ const githubHeaders: HeadersInit = {
 }
 
 async function fetchGithub<T>(url: string): Promise<T | null> {
+  "use cache"
   try {
     const response = await fetch(url, {
       headers: githubHeaders,
@@ -72,6 +73,7 @@ const formatDate = (date: string) => {
 }
 
 const getGithubRepositories = async (): Promise<GithubRepository[]> => {
+  "use cache"
   const repos = await fetchGithub<GithubRepoData[]>(
     `https://api.github.com/users/${GITHUB_USERNAME}/repos?sort=updated&direction=desc&per_page=100&type=owner`
   )

@@ -36,6 +36,8 @@ export const Quotes = () => {
           variant="outline"
           className="absolute top-4 right-4 z-11"
           onClick={updateQuote}
+          aria-label="Refresh quote"
+          title="Refresh quote"
         >
           <HugeiconsIcon icon={Refresh01Icon} />
         </Button>

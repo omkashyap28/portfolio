@@ -18,24 +18,21 @@ export const ProjectCard = ({
     <motion.article
       initial={{
         opacity: 0,
-        y: 20,
-        filter: "blur(10px)",
+        y: 10,
       }}
       whileInView={{
         opacity: 1,
         y: 0,
-        filter: "blur(0px)",
       }}
       transition={{
-        duration: 0.4,
-        ease: "easeOut",
+        duration: 0.2,
+        ease: "easeIn",
       }}
-      viewport={{ once: true, amount: 0.15 }}
+      viewport={{ once: true, amount: 0.015 }}
       className="group h-fit overflow-hidden rounded-lg border border-border bg-card shadow-sm transition-all duration-300 hover:shadow-lg"
     >
       <div className="relative aspect-16/10 overflow-hidden border-b border-border/30">
         <Image
-          unoptimized
           src={project.image}
           alt={`${project.title} project preview`}
           fill
@@ -53,6 +50,7 @@ export const ProjectCard = ({
               "size-3 text-muted-foreground",
               buttonVariants({ size: "icon-sm", variant: "ghost" })
             )}
+            title={`View ${project.title} on github`}
           >
             <HugeiconsIcon icon={Github} size={16} strokeWidth={1.5} />
           </Link>
@@ -65,6 +63,7 @@ export const ProjectCard = ({
                 "size-3 text-muted-foreground",
                 buttonVariants({ size: "icon-sm", variant: "ghost" })
               )}
+              title={`Open ${project.title}`}
             >
               <HugeiconsIcon
                 icon={ExternalLinkIcon}

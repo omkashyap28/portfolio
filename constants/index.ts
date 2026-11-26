@@ -12,8 +12,8 @@ export type TechItem = {
 }
 
 export const techItems: TechItem[] = [
-  { name: "ReatJs", icon: "/images/react.svg", url: "https://react.dev" },
-  { name: "NextJs", icon: "/images/nextjs.svg", url: "https://nextjs.org" },
+  { name: "React Js", icon: "/images/react.svg", url: "https://react.dev" },
+  { name: "Next Js", icon: "/images/nextjs.svg", url: "https://nextjs.org" },
   {
     name: "Tailwindcss",
     icon: "/images/tailwindcss.svg",
@@ -75,7 +75,7 @@ export const projectData = [
     title: "Code Snippets",
     description:
       "This editor provides you to run programing code in browser. You can create your code snippets and share, and other will use this and gives you a star if they like it.",
-    image: "/projects/code-snippets.png",
+    image: "/projects/code-snippets.webp",
     github: "https://github.com/omkashyap28/code-snippets",
     live: "https://code-snippets.vercel.app/",
     status: "Active",
@@ -92,7 +92,7 @@ export const projectData = [
     title: "React Pings",
     description:
       "Modern toast notification library for react apps with fully customizable designs and easy implemention without complex setups.",
-    image: "/projects/react-pings.png",
+    image: "/projects/react-pings.webp",
     github: "https://github.com/omkashyap28/react-pings",
     live: "https://react-pings.vercel.app/",
     status: "Active",
@@ -109,7 +109,7 @@ export const projectData = [
     title: "Shoppy Cart",
     description:
       "Designed a scalable e-commerce system with authentication, product management, order handling, wallet management, and payment workflows.",
-    image: "/projects/shoppy-cart.png",
+    image: "/projects/shoppy-cart.webp",
     github: "https://github.com/omkashyap28/shoppy-cart",
     live: "#",
     status: "Completed",
@@ -128,7 +128,7 @@ export const projectData = [
   {
     title: "India Institute of Computer Science (Reimagine)",
     description: "Reimagine landing of a computer institute",
-    image: "/projects/iics.png",
+    image: "/projects/iics.webp",
     github: "https://github.com/omkashyap28/iics-lms",
     live: "https://iics-lms.vercel.app/",
     status: "Active",

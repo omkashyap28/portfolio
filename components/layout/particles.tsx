@@ -1,6 +1,6 @@
 "use client"
 
-import { memo, useEffect, useRef, useState } from "react"
+import { memo, useEffect, useRef } from "react"
 import { useTheme } from "next-themes"
 
 type ParticlesJSConfig = {
@@ -90,135 +90,199 @@ declare global {
 const ParticlesBackground = () => {
   const { resolvedTheme } = useTheme()
   const containerRef = useRef<HTMLDivElement>(null)
-  const [ready, setReady] = useState(false)
 
   useEffect(() => {
-    let mounted = true
+    const container = containerRef.current
+    if (!container) return
 
-    ;(() => setReady(false))()
+    const hero = document.getElementById("hero")
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)")
+    let heroIsVisible = !hero
+    let isLoading = false
+    let isActive = false
+    let generation = 0
+    let scheduledTimeout: number | undefined
 
-    const initParticles = async () => {
-      // @ts-expect-error particles.js does not provide TypeScript declarations
-      const particlesModule = await import("particles.js")
+    const canAnimate = () =>
+      heroIsVisible &&
+      document.visibilityState === "visible" &&
+      !reducedMotion.matches
 
-      if (!mounted || !containerRef.current) return
+    const stopParticles = () => {
+      generation += 1
+      isLoading = false
+      if (scheduledTimeout !== undefined) {
+        window.clearTimeout(scheduledTimeout)
+        scheduledTimeout = undefined
+      }
 
-      const particlesJS =
-        window.particlesJS ??
-        (
-          particlesModule as unknown as {
-            default?: typeof window.particlesJS
-          }
-        ).default
-
-      if (!particlesJS) return
-
-      // Destroy previous instance
-      window.pJSDom?.forEach((instance) => {
-        instance.pJS.fn.vendors.destroypJS()
-      })
-
-      window.pJSDom = []
-
-      if (!mounted) return
-
-      const color = resolvedTheme === "light" ? "#000000" : "#ffffff"
-
-      particlesJS("particles-js", {
-        particles: {
-          number: {
-            value: 80,
-            density: {
-              enable: true,
-              value_area: 1400,
-            },
-          },
-          color: { value: color },
-          shape: {
-            type: "circle",
-            stroke: { width: 0, color },
-          },
-          opacity: {
-            value: 0.8,
-            random: true,
-            anim: {
-              enable: false,
-              speed: 1,
-              opacity_min: 0.1,
-              sync: false,
-            },
-          },
-          size: {
-            value: 3,
-            random: true,
-            anim: {
-              enable: false,
-              speed: 40,
-              size_min: 0.1,
-              sync: false,
-            },
-          },
-          line_linked: {
-            enable: true,
-            distance: 150,
-            color,
-            opacity: 0.5,
-            width: 1,
-          },
-          move: {
-            enable: true,
-            speed: 3,
-            direction: "none",
-            random: false,
-            straight: false,
-            out_mode: "out",
-            bounce: false,
-          },
-        },
-        interactivity: {
-          detect_on: "canvas",
-          events: {
-            onhover: {
-              enable: true,
-              mode: "grab",
-            },
-            onclick: {
-              enable: true,
-              mode: "push",
-            },
-            resize: true,
-          },
-          modes: {
-            grab: {
-              distance: 400,
-              line_linked: { opacity: 0.8 },
-            },
-            push: { particles_nb: 4 },
-          },
-        },
-        retina_detect: true,
-      })
-
-      if (mounted) {
-        // Allow the canvas to render before fading in
-        requestAnimationFrame(() => {
-          requestAnimationFrame(() => {
-            if (mounted) setReady(true)
-          })
+      if (isActive) {
+        window.pJSDom?.forEach((instance) => {
+          instance.pJS.fn.vendors.destroypJS()
         })
+        window.pJSDom = []
+        isActive = false
+      }
+      container.classList.remove("particles-ready")
+    }
+
+    const loadParticles = async (requestGeneration: number) => {
+      try {
+        // @ts-expect-error particles.js does not provide TypeScript declarations
+        const particlesModule = await import("particles.js")
+        if (requestGeneration !== generation || !canAnimate()) return
+
+        const particlesJS =
+          window.particlesJS ??
+          (
+            particlesModule as unknown as {
+              default?: typeof window.particlesJS
+            }
+          ).default
+
+        if (!particlesJS) {
+          console.error(
+            "particles.js did not expose its initialization function."
+          )
+          return
+        }
+
+        const color = resolvedTheme === "light" ? "#000000" : "#ffffff"
+        particlesJS("particles-js", {
+          particles: {
+            number: {
+              value: 24,
+              density: {
+                enable: false,
+                value_area: 1400,
+              },
+            },
+            color: { value: color },
+            shape: {
+              type: "circle",
+              stroke: { width: 0, color },
+            },
+            opacity: {
+              value: 0.8,
+              random: true,
+              anim: {
+                enable: false,
+                speed: 1,
+                opacity_min: 0.1,
+                sync: false,
+              },
+            },
+            size: {
+              value: 3,
+              random: true,
+              anim: {
+                enable: false,
+                speed: 40,
+                size_min: 0.1,
+                sync: false,
+              },
+            },
+            line_linked: {
+              enable: true,
+              distance: 100,
+              color,
+              opacity: 0.5,
+              width: 1,
+            },
+            move: {
+              enable: true,
+              speed: 1.2,
+              direction: "none",
+              random: false,
+              straight: false,
+              out_mode: "out",
+              bounce: false,
+            },
+          },
+          interactivity: {
+            detect_on: "canvas",
+            events: {
+              onhover: {
+                enable: false,
+                mode: "grab",
+              },
+              onclick: {
+                enable: false,
+                mode: "push",
+              },
+              resize: false,
+            },
+            modes: {
+              grab: {
+                distance: 400,
+                line_linked: { opacity: 0.8 },
+              },
+              push: { particles_nb: 4 },
+            },
+          },
+          retina_detect: true,
+        })
+
+        isActive = true
+        requestAnimationFrame(() => {
+          if (requestGeneration === generation && canAnimate()) {
+            container.classList.add("particles-ready")
+          }
+        })
+      } catch (error) {
+        console.error("Unable to load particles.js:", error)
+      } finally {
+        if (requestGeneration === generation) isLoading = false
       }
     }
 
-    initParticles()
+    const startParticles = () => {
+      if (
+        !canAnimate() ||
+        isActive ||
+        isLoading ||
+        scheduledTimeout !== undefined
+      ) {
+        return
+      }
+
+      scheduledTimeout = window.setTimeout(() => {
+        scheduledTimeout = undefined
+        const requestGeneration = ++generation
+        isLoading = true
+        void loadParticles(requestGeneration)
+      }, 1200)
+    }
+
+    const handleVisibilityChange = () => {
+      if (document.visibilityState === "hidden") stopParticles()
+      else startParticles()
+    }
+
+    const handleMotionChange = () => {
+      if (reducedMotion.matches) stopParticles()
+      else startParticles()
+    }
+
+    const intersectionObserver = hero
+      ? new IntersectionObserver(([entry]) => {
+          heroIsVisible = entry.isIntersecting
+          if (heroIsVisible) startParticles()
+          else stopParticles()
+        })
+      : undefined
+
+    if (hero) intersectionObserver?.observe(hero)
+    document.addEventListener("visibilitychange", handleVisibilityChange)
+    reducedMotion.addEventListener("change", handleMotionChange)
+
+    if (!hero) startParticles()
 
     return () => {
-      mounted = false
-
-      window.pJSDom?.forEach((instance) => {
-        instance.pJS.fn.vendors.destroypJS()
-      })
-
-      window.pJSDom = []
+      intersectionObserver?.disconnect()
+      document.removeEventListener("visibilitychange", handleVisibilityChange)
+      reducedMotion.removeEventListener("change", handleMotionChange)
+      stopParticles()
     }
   }, [resolvedTheme])
 
@@ -227,9 +291,7 @@ const ParticlesBackground = () => {
       id="particles-js"
       ref={containerRef}
       aria-hidden="true"
-      className={`fixed inset-0 -z-10 overflow-hidden transition-[opacity,transform] duration-1200 ease-out motion-reduce:transition-none ${
-        ready ? "scale-100 opacity-100" : "scale-[1.02] opacity-0"
-      } `}
+      className="fixed inset-0 -z-10 overflow-hidden transition-[opacity,transform] duration-1200 ease-out min-h-dvh w-full motion-reduce:transition-none"
     />
   )
 }
