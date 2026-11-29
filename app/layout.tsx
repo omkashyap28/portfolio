@@ -5,6 +5,7 @@ import { cn } from "cn"
 import { RootProvider } from "@/components/providers"
 import { Metadata } from "next"
 import { ReactNode } from "react"
+import { Toaster } from "@/components/ui/toast"
 
 const ibmPlexSansHeading = IBM_Plex_Sans({
   subsets: ["latin"],
@@ -38,7 +39,7 @@ export const metadata: Metadata = {
     "frontend-projects",
     "frontend-developer",
     "reactjs-developer",
-    "nextjs-developer"
+    "nextjs-developer",
   ],
   robots: {
     follow: true,
@@ -64,7 +65,10 @@ const RootLayout = ({ children }: Props) => {
       )}
     >
       <body cz-shortcut-listen="false">
-        <RootProvider>{children}</RootProvider>
+        <RootProvider>
+          {children}
+          <Toaster />
+        </RootProvider>
       </body>
     </html>
   )

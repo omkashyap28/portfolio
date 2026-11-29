@@ -8,9 +8,10 @@ const TechBadge = ({ item }: { item: TechItem }) => (
     href={item.url}
     target="_blank"
     rel="noopener noreferrer"
-    className="group relative flex shrink-0 cursor-pointer items-center gap-1 rounded-md border border-dashed border-border bg-linear-to-tr from-card/50 to-card px-2 py-1 text-muted-foreground shadow backdrop-blur-md transition-all duration-150 hover:bg-card hover:text-accent-foreground focus:ring-3 focus:ring-ring/40 focus:outline-none"
+    prefetch={false}
     aria-label={item.name}
     title={item.name}
+    className="group relative flex shrink-0 cursor-pointer items-center gap-1 rounded-md border border-dashed border-border bg-linear-to-tr from-card/50 to-card px-2 py-1 text-muted-foreground shadow backdrop-blur-md transition-all duration-150 hover:bg-card hover:text-accent-foreground focus:ring-3 focus:ring-ring/40 focus:outline-none"
   >
     <span className="relative grid size-4 place-items-center">
       <Image

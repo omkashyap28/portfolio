@@ -27,7 +27,7 @@ export const GithubCard = () => {
 
   return (
     <article ref={calendarRef} className="mt-9">
-      <h3 className="mb-5 font-heading text-lg font-semibold tracking-widest">
+      <h3 className="mb-5 font-heading text-lg font-semibold">
         Github Activity
       </h3>
       {isCalendarVisible && (

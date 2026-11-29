@@ -9,17 +9,15 @@ function Spinner({
   strokeWidth?: number
 }) {
   return (
-    <div className="flex h-76 w-full items-center justify-center">
-      <HugeiconsIcon
-        icon={Loading03Icon}
-        strokeWidth={2}
-        data-slot="spinner"
-        role="status"
-        aria-label="Loading"
-        className={cn("size-4 animate-spin", className)}
-        {...props}
-      />
-    </div>
+    <HugeiconsIcon
+      icon={Loading03Icon}
+      strokeWidth={2}
+      data-slot="spinner"
+      role="status"
+      aria-label="Loading"
+      className={cn("size-4 animate-spin", className)}
+      {...props}
+    />
   )
 }
 

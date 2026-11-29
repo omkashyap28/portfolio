@@ -5,6 +5,12 @@ import { Metadata } from "next"
 
 export const metadata: Metadata = {
   title: "Contact Me",
+  description:
+    "Have a project, opportunity, or idea to discuss? Send me a message.",
+  robots: {
+    index: false,
+    follow: false,
+  },
 }
 
 const ContactPage = () => {

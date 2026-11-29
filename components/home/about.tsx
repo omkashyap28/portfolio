@@ -6,7 +6,7 @@ import Image from "next/image"
 import { GithubCard } from "./components/github-card"
 import { Suspense } from "react"
 import { GithubRepo } from "./components/github-repo"
-import { Spinner } from "../ui/spinner"
+import { Loader } from "../layout/loader"
 
 export const AboutSection = () => {
   return (
@@ -29,7 +29,7 @@ export const AboutSection = () => {
             </p>
           </div>
           <div className="mt-4">
-            <h4 className="text-[16px] font-semibold tracking-wider text-muted-foreground">
+            <h4 className="text-[16px] font-semibold text-muted-foreground">
               Skills
             </h4>
             <div className="mt-5 flex flex-wrap gap-3">
@@ -57,7 +57,7 @@ export const AboutSection = () => {
           </div>
           <GithubCard />
           <div className="mt-3 space-y-2">
-            <Suspense fallback={<Spinner />}>
+            <Suspense fallback={<Loader />}>
               <GithubRepo />
             </Suspense>
           </div>

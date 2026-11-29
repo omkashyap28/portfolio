@@ -6,6 +6,25 @@ import { ProjectCard } from "@/components/layout/project-card"
 
 export const metadata: Metadata = {
   title: "Projects",
+  description: "Explore the collection of projects build and shipped by me.",
+  keywords: [
+    "reactjs",
+    "nextjs",
+    "portfolio",
+    "web-development",
+    "frontend",
+    "frontend-development",
+    "frontend-engineer",
+    "tailwindcss",
+    "frontend-projects",
+    "frontend-developer",
+    "reactjs-developer",
+    "nextjs-developer",
+    "react-projects",
+    "nextjs-projects",
+    "reactjs-projects",
+    "portfolio-projects",
+  ],
 }
 
 const ProjectPage = () => {
