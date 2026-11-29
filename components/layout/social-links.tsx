@@ -54,6 +54,7 @@ export const SocialLinks = () => {
           href={url}
           aria-label={label}
           target="_blank"
+          prefetch={false}
           rel={label === "Email" ? undefined : "noopener noreferrer"}
           className="grid size-4 place-items-center rounded-md transition-transform hover:text-foreground"
         >

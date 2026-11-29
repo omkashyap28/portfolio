@@ -2,7 +2,7 @@
 
 import { SocialLinks } from "@/components/layout/social-links"
 import { Suspense } from "react"
-import { Spinner } from "../ui/spinner"
+import { Loader } from "../layout/loader"
 
 const FooterComponent = async () => {
   "use cache"
@@ -20,7 +20,7 @@ const FooterComponent = async () => {
 
 export const Footer = async () => {
   return (
-    <Suspense fallback={<Spinner />}>
+    <Suspense fallback={<Loader />}>
       <FooterComponent />
     </Suspense>
   )

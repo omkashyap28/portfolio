@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import { ThemeProvider as NextThemesProvider, useTheme } from "next-themes"
-import { isTypingTarget } from "../../lib/utils"
+import { isTypingTarget } from "../../utils/utils"
 
 export const ThemeProvider = ({
   children,
@@ -33,11 +33,11 @@ function ThemeHotkey() {
         return
       }
 
-      if (event.key.toLowerCase() !== "d") {
+      if (isTypingTarget(event.target)) {
         return
       }
 
-      if (isTypingTarget(event.target)) {
+      if (event.key.toLowerCase() !== "d") {
         return
       }
 

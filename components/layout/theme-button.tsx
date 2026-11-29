@@ -45,7 +45,7 @@ export const ThemeButton = () => {
     }
   }
 
-  const nextTheme =  resolvedTheme === "dark" ? "light" : "dark"
+  const nextTheme = resolvedTheme === "dark" ? "light" : "dark"
 
   return (
     <Button

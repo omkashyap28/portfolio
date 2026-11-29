@@ -30,7 +30,10 @@ const itemVariants: Variants = {
 
 export const Hero = () => {
   return (
-    <section className="mx-auto flex flex-col justify-center pt-10 sm:pt-20">
+    <section
+      className="mx-auto flex flex-col justify-center pt-10 sm:pt-20"
+      id="hero"
+    >
       <motion.div
         variants={containerVariants}
         initial="hidden"

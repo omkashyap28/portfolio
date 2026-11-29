@@ -2,7 +2,7 @@ import { Container } from "@/components/layout/container"
 import { Fade } from "@/components/layout/fade"
 import { Footer } from "@/components/layout/footer"
 import { Navbar } from "@/components/layout/navbar"
-import { Particles } from "@/components/layout/particles"
+// import { Particles } from "@/components/layout/particles"
 import { Quotes } from "@/components/layout/quotes"
 import { ReactNode } from "react"
 
@@ -20,7 +20,7 @@ const PublicLayout = ({ children }: Props) => {
         <Footer />
       </main>
       <Fade />
-      <Particles />
+      {/* <Particles /> */}
     </Container>
   )
 }

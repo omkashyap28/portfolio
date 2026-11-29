@@ -291,7 +291,7 @@ const ParticlesBackground = () => {
       id="particles-js"
       ref={containerRef}
       aria-hidden="true"
-      className="fixed inset-0 -z-10 overflow-hidden transition-[opacity,transform] duration-1200 ease-out min-h-dvh w-full motion-reduce:transition-none"
+      className="fixed inset-0 -z-10 min-h-dvh w-full overflow-hidden transition-[opacity,transform] duration-1200 ease-out motion-reduce:transition-none"
     />
   )
 }

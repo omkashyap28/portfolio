@@ -3,9 +3,6 @@
 import { useState, useEffect } from "react"
 import { AnimatedSection } from "./section"
 import { quotes } from "@/constants/quotes"
-import { Button } from "../ui/button"
-import { HugeiconsIcon } from "@hugeicons/react"
-import { Refresh01Icon } from "@hugeicons/core-free-icons"
 
 export const Quotes = () => {
   const [currentQuote, setCurrentQuote] = useState(0)
@@ -30,21 +27,9 @@ export const Quotes = () => {
             backgroundImage: "url(/quotes.png)",
           }}
         />
-
-        <Button
-          size="icon-sm"
-          variant="outline"
-          className="absolute top-4 right-4 z-11"
-          onClick={updateQuote}
-          aria-label="Refresh quote"
-          title="Refresh quote"
-        >
-          <HugeiconsIcon icon={Refresh01Icon} />
-        </Button>
-
         <div className="relative z-10">
           <span className="font-serif text-[15px] leading-relaxed font-semibold text-muted-foreground italic">
-            # {quote.category}
+            {quote.category}
           </span>
 
           <p

@@ -46,6 +46,7 @@ export const ProjectCard = ({
             href={project.github}
             target="_blank"
             rel="noopener noreferrer"
+            prefetch={false}
             className={cn(
               "size-3 text-muted-foreground",
               buttonVariants({ size: "icon-sm", variant: "ghost" })
@@ -59,6 +60,7 @@ export const ProjectCard = ({
               href={project.live}
               target="_blank"
               rel="noopener noreferrer"
+              prefetch={false}
               className={cn(
                 "size-3 text-muted-foreground",
                 buttonVariants({ size: "icon-sm", variant: "ghost" })
@@ -73,7 +75,7 @@ export const ProjectCard = ({
             </Link>
           )}
         </div>
-        <h3 className="text-xl font-bold tracking-tight">{project.title}</h3>
+        <h2 className="text-xl font-bold tracking-tight">{project.title}</h2>
         <p className="mt-2 min-h-12 text-sm leading-6 text-muted-foreground">
           {project.description}
         </p>
