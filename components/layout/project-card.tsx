@@ -85,7 +85,7 @@ export const ProjectCard = ({
               <Image
                 unoptimized
                 key={tool}
-                src={`https://omkashyap.vercel.app/images/${tool}.svg`}
+                src={`/images/${tool}.svg`}
                 alt=""
                 width={20}
                 height={20}

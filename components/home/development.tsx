@@ -1,25 +1,14 @@
 import Link from "next/link"
-import type { ComponentProps } from "react"
 import { Heading2 } from "../layout/heading-2"
 import { AnimatedSection } from "../layout/section"
 import { HugeiconsIcon } from "@hugeicons/react"
 import { ArrowRight02Icon } from "@hugeicons/core-free-icons"
-import { resources } from "@/constants"
+import { ResoucesType, resources } from "@/constants"
 
-const LinkTab = ({
-  icon,
-  title,
-  description,
-  href,
-}: {
-  icon: ComponentProps<typeof HugeiconsIcon>["icon"]
-  title: string
-  description: string
-  href: string
-}) => (
+const LinkTab = ({ icon, title, description, ...props }: ResoucesType) => (
   <Link
-    href={href}
     className="group flex items-center justify-between rounded-lg border bg-linear-to-t from-card/50 to-card/80 px-4 py-2 backdrop-blur-sm transition-all duration-100 ease-linear hover:border-primary/40"
+    {...props}
   >
     <div className="flex items-center gap-x-3">
       <HugeiconsIcon
@@ -44,18 +33,13 @@ const LinkTab = ({
 export const DevlopementSection = () => {
   return (
     <AnimatedSection>
-      <Heading2>Setup, Roadmaps & Study Resources</Heading2>
+      <Heading2>Roadmaps</Heading2>
       <div className="mt-4 w-full items-center space-y-3">
-        {resources.map(({ icon, title, description, href }) => (
-          <LinkTab
-            icon={icon}
-            title={title}
-            description={description}
-            href={href}
-            key={title}
-          />
+        {resources.map(({ ...props }, idx) => (
+          <LinkTab {...props} key={idx} />
         ))}
       </div>
+      <Heading2>Web Development</Heading2>
     </AnimatedSection>
   )
 }

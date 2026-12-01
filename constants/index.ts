@@ -1,9 +1,5 @@
-import {
-  VisualStudioCodeIcon,
-  Library,
-  Map,
-  Cursor02Icon,
-} from "@hugeicons/core-free-icons"
+import { Map } from "@hugeicons/core-free-icons"
+import { HugeiconsIconProps } from "@hugeicons/react"
 
 export type TechItem = {
   name: string
@@ -136,29 +132,28 @@ export const projectData = [
   },
 ] as const
 
-export const resources = [
+export type ResoucesType = {
+  icon: HugeiconsIconProps["icon"]
+  title: string
+  description: string
+  href: string
+  target?: "_blank" | "_self"
+  prefetch?: boolean
+}
+
+export const resources: ResoucesType[] = [
   {
     icon: Map,
-    title: "Roadmaps",
+    title: "Roadmap",
     description: "Get roadmaps & guides to master technologies.",
-    href: "/roadmaps",
+    href: "https://roadmap.sh",
+    target: "_blank",
+    prefetch: false,
   },
-  {
-    icon: Library,
-    title: "Resources",
-    description: "Free resources to study languages, technologies, dsa & more.",
-    href: "/free-resources",
-  },
-  {
-    icon: Cursor02Icon,
-    title: "System Design",
-    description: "Frontend System resources.",
-    href: "/system-design",
-  },
-  {
-    icon: VisualStudioCodeIcon,
-    title: "Code Editor Setup",
-    description: "Vs Code/Cursor/Antigravity settings & extensions.",
-    href: "/setup",
-  },
+  // {
+  //   icon: VisualStudioCodeIcon,
+  //   title: "Code Editor Setup",
+  //   description: "Vs Code/Cursor/Antigravity settings & extensions.",
+  //   href: "/setup",
+  // },
 ] as const
