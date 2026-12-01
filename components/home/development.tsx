@@ -39,7 +39,6 @@ export const DevlopementSection = () => {
           <LinkTab {...props} key={idx} />
         ))}
       </div>
-      <Heading2>Web Development</Heading2>
     </AnimatedSection>
   )
 }
