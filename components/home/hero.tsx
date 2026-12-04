@@ -16,10 +16,10 @@ const containerVariants: Variants = {
 }
 
 const itemVariants: Variants = {
-  hidden: { opacity: 0, transform: "-translate(18px)", filter: "blur(10px)" },
+  hidden: { opacity: 0, x: 18, filter: "blur(10px)" },
   visible: {
     opacity: 1,
-    transform: "translate-y(0)",
+    x: (0),
     filter: "blur(0px)",
     transition: {
       duration: 0.25,
