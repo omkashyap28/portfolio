@@ -95,16 +95,13 @@ const ParticlesBackground = () => {
     const container = containerRef.current
     if (!container) return
 
-    const hero = document.getElementById("hero")
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)")
-    let heroIsVisible = !hero
     let isLoading = false
     let isActive = false
     let generation = 0
     let scheduledTimeout: number | undefined
 
     const canAnimate = () =>
-      heroIsVisible &&
       document.visibilityState === "visible" &&
       !reducedMotion.matches
 
@@ -151,9 +148,9 @@ const ParticlesBackground = () => {
         particlesJS("particles-js", {
           particles: {
             number: {
-              value: 24,
+              value: 80,
               density: {
-                enable: false,
+                enable: true,
                 value_area: 1400,
               },
             },
@@ -191,7 +188,7 @@ const ParticlesBackground = () => {
             },
             move: {
               enable: true,
-              speed: 1.2,
+              speed: 1.5,
               direction: "none",
               random: false,
               straight: false,
@@ -203,7 +200,7 @@ const ParticlesBackground = () => {
             detect_on: "canvas",
             events: {
               onhover: {
-                enable: false,
+                enable: true,
                 mode: "grab",
               },
               onclick: {
@@ -264,22 +261,12 @@ const ParticlesBackground = () => {
       else startParticles()
     }
 
-    const intersectionObserver = hero
-      ? new IntersectionObserver(([entry]) => {
-          heroIsVisible = entry.isIntersecting
-          if (heroIsVisible) startParticles()
-          else stopParticles()
-        })
-      : undefined
-
-    if (hero) intersectionObserver?.observe(hero)
     document.addEventListener("visibilitychange", handleVisibilityChange)
     reducedMotion.addEventListener("change", handleMotionChange)
 
     if (!hero) startParticles()
 
     return () => {
-      intersectionObserver?.disconnect()
       document.removeEventListener("visibilitychange", handleVisibilityChange)
       reducedMotion.removeEventListener("change", handleMotionChange)
       stopParticles()
