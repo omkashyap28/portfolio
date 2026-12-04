@@ -264,8 +264,6 @@ const ParticlesBackground = () => {
     document.addEventListener("visibilitychange", handleVisibilityChange)
     reducedMotion.addEventListener("change", handleMotionChange)
 
-    if (!hero) startParticles()
-
     return () => {
       document.removeEventListener("visibilitychange", handleVisibilityChange)
       reducedMotion.removeEventListener("change", handleMotionChange)
